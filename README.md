@@ -1,0 +1,1 @@
+# Custom core for minecraft servers (educational purpose only)  
