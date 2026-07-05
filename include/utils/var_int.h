@@ -7,5 +7,5 @@ struct var_int{
     char bytes_size;
 };
 
-int parse_var_int(var_int *dst, const char *buffer, int buffer_size);
+int parse_var_int(int *dst, const char *buffer, int buffer_size);
 #endif

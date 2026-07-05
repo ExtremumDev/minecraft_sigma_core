@@ -11,7 +11,8 @@
 
 #define CONNECTION_QUEUE_SIZE 5
 
-MinecraftServer *MinecraftServer::CreateServer(const char *server_addr, short port, EventSelector *es)
+MinecraftServer *MinecraftServer::CreateServer(
+    const char *server_addr, short port, EventSelector *es, PacketManager *pm)
 {
     int ok, new_fd;
     sockaddr_in server_address;
@@ -41,7 +42,7 @@ MinecraftServer *MinecraftServer::CreateServer(const char *server_addr, short po
         return 0;
     }
 
-    MinecraftServer *new_server = new MinecraftServer(new_fd, es);
+    MinecraftServer *new_server = new MinecraftServer(new_fd, es, pm);
 
     return new_server;
 }
@@ -53,7 +54,7 @@ void MinecraftServer::Handle(bool rd, bool wr)
         socklen_t cl_addr_size;
         int new_fd = accept(this->GetFd(), &cl_addr, &cl_addr_size);
 
-        ClientSession *new_session = new ClientSession(new_fd, cl_addr, cl_addr_size);
+        ClientSession *new_session = new ClientSession(new_fd, cl_addr, cl_addr_size, this, packet_manager);
 
         ev_selector->Add(new_session);
     }

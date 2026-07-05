@@ -5,9 +5,12 @@
 #include "network/packets/base_packet.h"
 
 namespace packets{
+
 class HandshakePacket : public Packet{
-public:
     HandshakePacket(char *buffer);
+public:
+    static Packet *CreatePacket(char *buffer, int buffer_size);
+
 };
 
 };

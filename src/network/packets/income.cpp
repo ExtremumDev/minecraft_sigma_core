@@ -1,7 +1,7 @@
 #include "network/packets/income.h"
 
 
-HandshakePacket::HandshakePacket(char *buffer) : Packet(buffer)
+Packet *packets::HandshakePacket::CreatePacket(char *buffer, int buf_size)
 {
-    
+
 }
