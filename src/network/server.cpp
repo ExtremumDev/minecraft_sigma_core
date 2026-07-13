@@ -14,18 +14,20 @@
 MinecraftServer *MinecraftServer::CreateServer(
     const char *server_addr, short port, EventSelector *es, PacketManager *pm)
 {
-    int ok, new_fd;
+    int ok, new_fd, opt = 1;
     sockaddr_in server_address;
     server_address.sin_port = htons(port);
 
+    server_address.sin_family = AF_INET;
     ok = inet_aton(server_addr, &(server_address.sin_addr));
 
     if(ok == -1){
         return 0;
     }
 
-    new_fd = socket(AF_INET, SOCK_DGRAM, 0);
+    new_fd = socket(AF_INET, SOCK_STREAM, 0);
 
+    setsockopt(new_fd, SOL_SOCKET, SO_REUSEADDR, &opt, sizeof(opt));
     if(new_fd == -1){
         return 0;
     }
@@ -58,4 +60,9 @@ void MinecraftServer::Handle(bool rd, bool wr)
 
         ev_selector->Add(new_session);
     }
+}
+
+void MinecraftServer::RemoveSession(ClientSession *s)
+{
+
 }

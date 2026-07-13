@@ -2,15 +2,28 @@
 #ifndef INCOME_PACKET_H_SENTRY
 #define INCOME_PACKET_H_SENTRY
 
-#include "network/packets/base_packet.h"
+#include "network/packets/input/base_packet.h"
 
-namespace packets{
+namespace input_packets{
 
-class HandshakePacket : public Packet{
-    HandshakePacket(char *buffer);
+class HandshakePacket : public InputPacket{
+    int next_state;
+
+    HandshakePacket(int protocol_version, char *hostname, unsigned short port, int next_state);
 public:
-    static Packet *CreatePacket(char *buffer, int buffer_size);
+    static InputPacket *CreatePacket(InputByteBuffer *buffer);
 
+    void Process(ClientSession *s);
+
+    ~HandshakePacket();
+};
+
+class StartLoginPacket : public InputPacket{
+    StartLoginPacket(char *player_name);
+public:
+    static StartLoginPacket *CreatePacket(InputByteBuffer *buffer);
+
+    void Process(ClientSession *s);
 };
 
 };

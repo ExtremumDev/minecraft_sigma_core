@@ -17,7 +17,7 @@ int main(int argc, char **argv)
         argv[1], atoi(argv[2]), &event_selector, &packet_manager
     );
 
-    if(server != 0){
+    if(server == 0){
         perror("Invalid server address");
         return 1;
     }

@@ -75,12 +75,14 @@ void EventSelector::Run()
         fd_set rdfs, wrfs;
 
         for(i = 0; i < fd_array_size; i++){
-            if(fd_array[i]->HaveRead()){
-                FD_SET(fd_array[i]->GetFd(), &rdfs);
-            }
+            if(fd_array[i]){
+                if(fd_array[i]->HaveRead()){
+                    FD_SET(fd_array[i]->GetFd(), &rdfs);
+                }
 
-            if(fd_array[i]->HaveWrite()){
-                FD_SET(fd_array[i]->GetFd(), &wrfs);
+                if(fd_array[i]->HaveWrite()){
+                    FD_SET(fd_array[i]->GetFd(), &wrfs);
+                }
             }
         }
 
@@ -109,4 +111,9 @@ void EventSelector::Run()
         }
 
     } while(run_fl);
+}
+
+EventSelector::~EventSelector()
+{
+    
 }
