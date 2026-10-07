@@ -10,6 +10,12 @@ public:
     int GetPacketID() { return 0x00; }
 };
 
+class LoginSuccessPacket : public OutputPacket{
+public:
+    int Write();
+    int GetPacketID() { return 0x02; }
+};
+
 }
 
 #endif
